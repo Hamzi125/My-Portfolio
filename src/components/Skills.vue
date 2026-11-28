@@ -52,14 +52,14 @@ import { useI18n } from '../i18n';
 const { t } = useI18n();
 
 const groups = [
-  { key: 'frontend', items: ['Vue 3', 'React', 'TypeScript', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'GSAP'] },
-  { key: 'backend', items: ['Java', 'Spring Boot', 'REST APIs', 'Firebase', 'PHP', 'Python'] },
-  { key: 'workflow', items: ['Git & GitHub', 'Vite', 'Vercel', 'Scrum'] },
+  { key: 'frontend', items: ['Vue 3', 'React', 'Next.js', 'TypeScript', 'JavaScript', 'Flutter', 'Tailwind CSS', 'GSAP'] },
+  { key: 'backend', items: ['Java', 'Spring Boot', 'PostgreSQL', 'Supabase', 'REST APIs', 'Firebase', 'PHP', 'Python'] },
+  { key: 'workflow', items: ['Git & GitHub', 'Docker', 'Vite', 'Vercel', 'Scrum'] },
 ] as const;
 
 const marqueeRows = [
-  ['Vue 3', 'React', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Firebase', 'JavaScript', 'Vite', 'HTML & CSS'],
-  ['Java', 'Spring Boot', 'REST APIs', 'PHP', 'Git & GitHub', 'Python', 'Vercel', 'Scrum'],
+  ['Vue 3', 'React', 'Next.js', 'TypeScript', 'Flutter', 'Tailwind CSS', 'GSAP', 'JavaScript', 'Vite'],
+  ['Java', 'Spring Boot', 'PostgreSQL', 'Supabase', 'Docker', 'REST APIs', 'Firebase', 'Git & GitHub', 'PHP'],
 ];
 
 const root = ref<HTMLElement | null>(null);
