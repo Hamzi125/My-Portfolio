@@ -24,11 +24,11 @@ const messages = {
     about: {
       label: 'Über mich',
       headline: { a: 'Ich baue', b: 'Web-Apps,', c: 'die wirklich', d: 'genutzt werden.' },
-      p1a: 'Ich bin Hamza – angehender Fachinformatiker für Anwendungsentwicklung und seit 2023 freiberuflicher Webentwickler. Am liebsten arbeite ich mit ',
+      p1a: 'Ich bin Hamza – Fachinformatiker für Anwendungsentwicklung (IHK) und seit 2023 freiberuflicher Webentwickler. Am liebsten arbeite ich mit ',
       p1b: 'Vue, TypeScript und Tailwind',
       p1c: ' und baue Anwendungen, die ',
       p1d: 'echte Alltagsprobleme lösen',
-      p1e: ' – wie EinfachRechnung, eine Rechnungs-App nach deutschem Standard inklusive XRechnung.',
+      p1e: ' – wie Levhio, eine Plattform für digitale Bildschirme in Restaurants, oder EinfachRechnung, eine Rechnungs-App nach deutschem Standard.',
       p2: 'KI-Tools setze ich gezielt ein, um schneller und sauberer zu entwickeln. Ich bin offen für neue Projekte und spannende Teams.',
       photoAlt: 'Foto von Hamza Alahmad',
     },
@@ -49,7 +49,7 @@ const messages = {
         {
           date: '2024 – 2026',
           title: 'Fachinformatiker (AE)',
-          company: 'Ausbildung IHK',
+          company: 'Ausbildung IHK · abgeschlossen',
           points: [
             'Fokus auf Softwarearchitektur, Clean Code & moderne Web-Stacks.',
             'Entwicklung komplexer Applikationen und praxisnahe Projektarbeit.',
@@ -86,6 +86,26 @@ const messages = {
       liveAria: (title: string) => `${title} live ansehen`,
       previewTitle: (title: string) => `Live-Vorschau von ${title}`,
       items: {
+        levhio: {
+          type: 'SaaS · Digital Signage',
+          description:
+            'Digitale Speisekarten und Bildschirme für Restaurants und Läden: Inhalte zentral steuern und in Sekunden ändern – mit Marketing-Website und Kunden-App.',
+          highlights: [
+            'Bilder und Videos hochladen, Playlists mit Übergängen, zeitgesteuerte Inhalte',
+            'Supabase mit Row Level Security, 2FA und Servern in Deutschland',
+            'Website in 4 Sprachen (inkl. Arabisch/RTL) mit strikter Content Security Policy',
+          ],
+        },
+        zikr: {
+          type: 'Mobile-App · Flutter',
+          description:
+            'Eine interaktive Dhikr-App für Android und iOS: Mit jedem Gebet wächst eine Pflanze in deinem digitalen Garten.',
+          highlights: [
+            'Realistische Gebetskette per Wischgeste, mit Klickgeräusch und Vibration',
+            'Gebetszeiten offline auf dem Gerät berechnet, lokale Benachrichtigungen',
+            'Optionales Konto mit Synchronisierung zwischen Geräten (Supabase)',
+          ],
+        },
         einfachrechnung: {
           type: 'Web-App · Produkt',
           description:
@@ -96,26 +116,11 @@ const messages = {
             'Pflichtangaben-Prüfung nach § 14 UStG, GoBD-konforme Stornos',
           ],
         },
-        drumkit: {
-          type: 'Web Audio',
-          description: 'Ein Schlagzeug im Browser – spielbar mit der Tastatur oder per Touch auf Handy und Tablet.',
-          highlights: [
-            'Drei Kits, zwei davon live mit der Web Audio API synthetisiert',
-            'Beats aufnehmen und im Loop abspielen',
-            'Metronom (40–240 BPM) und niedrige Latenz',
-          ],
-        },
-        weather: {
-          type: 'API-Integration',
-          description:
-            'Aktuelles Wetter für jede Stadt – schlankes Interface mit Live-Daten aus der Weatherstack-API.',
-          highlights: ['Echtzeit-Wetterdaten per Städtesuche', 'REST-API-Anbindung mit Axios'],
-        },
       },
       coming: {
-        type: 'Demnächst',
-        title: 'Bald mehr.',
-        text: 'Neue Projekte sind gerade in Arbeit und noch auf dem Weg hierher. Schau bald wieder vorbei.',
+        type: 'Demnächst · Full-Stack',
+        title: 'Terminkern',
+        text: 'Online-Terminbuchung für kleine Betriebe wie Friseure, Praxen oder Werkstätten – mit Spring-Boot-Backend, Admin-Bereich und Erinnerungs-E-Mails. Bald live.',
         badge: 'In Entwicklung',
       },
       outroLabel: 'Bis dahin: mehr Code auf',
@@ -150,11 +155,11 @@ const messages = {
     about: {
       label: 'About me',
       headline: { a: 'I build', b: 'web apps', c: 'that people', d: 'actually use.' },
-      p1a: "I'm Hamza – an application developer in training (Fachinformatiker AE) and a freelance web developer since 2023. I love working with ",
+      p1a: "I'm Hamza – a qualified application developer (Fachinformatiker AE, IHK) and a freelance web developer since 2023. I love working with ",
       p1b: 'Vue, TypeScript and Tailwind',
       p1c: ' and building apps that ',
       p1d: 'solve real everyday problems',
-      p1e: ' – like EinfachRechnung, an invoicing app built to German standards, including XRechnung e-invoices.',
+      p1e: ' – like Levhio, a platform for digital screens in restaurants, or EinfachRechnung, an invoicing app built to German standards.',
       p2: "I use AI tools deliberately to build faster and cleaner. I'm open to new projects and great teams.",
       photoAlt: 'Photo of Hamza Alahmad',
     },
@@ -175,7 +180,7 @@ const messages = {
         {
           date: '2024 – 2026',
           title: 'Application Developer',
-          company: 'IHK Apprenticeship',
+          company: 'IHK Apprenticeship · completed',
           points: [
             'Focus on software architecture, clean code & modern web stacks.',
             'Building complex applications in hands-on project work.',
@@ -212,6 +217,26 @@ const messages = {
       liveAria: (title: string) => `View ${title} live`,
       previewTitle: (title: string) => `Live preview of ${title}`,
       items: {
+        levhio: {
+          type: 'SaaS · Digital signage',
+          description:
+            'Digital menus and screens for restaurants and shops: control all content centrally and change it in seconds – with a marketing website and a customer app.',
+          highlights: [
+            'Upload images and videos, playlists with transitions, scheduled content',
+            'Supabase with row-level security, 2FA and servers in Germany',
+            'Website in 4 languages (incl. Arabic/RTL) with a strict Content Security Policy',
+          ],
+        },
+        zikr: {
+          type: 'Mobile app · Flutter',
+          description:
+            'An interactive dhikr app for Android and iOS: with every remembrance, a plant grows in your digital garden.',
+          highlights: [
+            'Realistic prayer beads you swipe with your finger, with click sound and haptics',
+            'Prayer times calculated offline on the device, local notifications',
+            'Optional account with sync across devices (Supabase)',
+          ],
+        },
         einfachrechnung: {
           type: 'Web app · Product',
           description:
@@ -222,25 +247,11 @@ const messages = {
             'Validates mandatory fields (§ 14 UStG), GoBD-compliant cancellations',
           ],
         },
-        drumkit: {
-          type: 'Web Audio',
-          description: 'A drum kit in the browser – play it with your keyboard or by tapping on phone and tablet.',
-          highlights: [
-            'Three kits, two of them synthesised live with the Web Audio API',
-            'Record beats and play them back on a loop',
-            'Metronome (40–240 BPM) and low latency',
-          ],
-        },
-        weather: {
-          type: 'API integration',
-          description: 'Current weather for any city – a lean interface with live data from the Weatherstack API.',
-          highlights: ['Real-time weather data by city search', 'REST API integration with Axios'],
-        },
       },
       coming: {
-        type: 'Coming soon',
-        title: 'More soon.',
-        text: 'New projects are in the works and on their way here. Check back soon.',
+        type: 'Coming soon · Full-stack',
+        title: 'Terminkern',
+        text: 'Online appointment booking for small businesses like hair salons, medical practices or workshops – with a Spring Boot backend, admin area and reminder emails. Live soon.',
         badge: 'In progress',
       },
       outroLabel: 'Until then: more code on',

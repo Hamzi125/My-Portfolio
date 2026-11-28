@@ -86,7 +86,7 @@
       </article>
 
       <!-- Coming soon panel (same animations as a project) -->
-      <article class="panel project coming" style="--accent: #c084fc">
+      <article class="panel project coming" style="--accent: #fb923c">
         <span class="big-num font-syne" aria-hidden="true">0{{ projects.length + 1 }}</span>
         <div class="accent-glow" aria-hidden="true"></div>
 
@@ -114,7 +114,7 @@
 
         <div class="info">
           <div class="meta flex items-baseline gap-4 mb-5">
-            <span class="text-sm font-bold tabular-nums text-purple-400">0{{ projects.length + 1 }}</span>
+            <span class="text-sm font-bold tabular-nums text-orange-400">0{{ projects.length + 1 }}</span>
             <span class="text-[10px] md:text-xs uppercase tracking-[0.3em] text-white/40 font-bold">{{ p.coming.type }}</span>
           </div>
           <h3 class="title font-syne font-black tracking-tighter leading-[0.95] mb-6" :aria-label="p.coming.title">
@@ -122,9 +122,15 @@
               <span v-for="(char, i) in word" :key="i" class="char-wrap"><span class="char">{{ char }}</span></span>
             </span>
           </h3>
-          <p class="meta text-white/60 text-base md:text-lg leading-relaxed font-light">
+          <p class="meta text-white/60 text-base md:text-lg leading-relaxed font-light mb-6">
             {{ p.coming.text }}
           </p>
+          <div class="meta flex flex-wrap gap-2">
+            <span v-for="tech in comingStack" :key="tech"
+              class="text-[10px] uppercase tracking-widest font-bold text-white/70 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full">
+              {{ tech }}
+            </span>
+          </div>
         </div>
       </article>
 
@@ -156,7 +162,7 @@ import { useI18n } from '../i18n';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-type ProjectKey = 'einfachrechnung' | 'drumkit' | 'weather';
+type ProjectKey = 'levhio' | 'zikr' | 'einfachrechnung';
 
 // Language-independent data. Texts (type, description, highlights) live in i18n.ts.
 interface ProjectData {
@@ -170,29 +176,30 @@ interface ProjectData {
 
 const projectData: ProjectData[] = [
   {
+    key: 'levhio',
+    title: 'Levhio',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Cloudflare R2', 'Tailwind'],
+    live: 'https://levhio.vercel.app',
+    accent: '#818cf8',
+  },
+  {
+    key: 'zikr',
+    title: 'Zikr Garden',
+    stack: ['Flutter', 'Dart', 'Supabase', 'Android & iOS'],
+    live: 'https://zikr-garden-orpin.vercel.app',
+    accent: '#5fb98a',
+  },
+  {
     key: 'einfachrechnung',
     title: 'EinfachRechnung',
     stack: ['Vue 3', 'Firebase', 'Tailwind', 'PrimeVue'],
     live: 'https://einfachrechnung.vercel.app',
-    accent: '#818cf8',
-  },
-  {
-    key: 'drumkit',
-    title: 'Drum Kit',
-    stack: ['JavaScript', 'Web Audio API', 'HTML', 'CSS'],
-    live: 'https://drum-kits-pied.vercel.app',
-    code: 'https://github.com/Hamzi125/Drum-Kits',
-    accent: '#fbbf24',
-  },
-  {
-    key: 'weather',
-    title: 'Weather App',
-    stack: ['Vue 3', 'Vite', 'Tailwind', 'Axios'],
-    live: 'https://wetter1.vercel.app',
-    code: 'https://github.com/Hamzi125/Weather_App',
-    accent: '#38bdf8',
+    accent: '#c084fc',
   },
 ];
+
+// Project in progress, shown in the "coming soon" panel (not deployed yet)
+const comingStack = ['Java 21', 'Spring Boot', 'PostgreSQL', 'Vue 3', 'Docker'];
 
 const { t } = useI18n();
 const p = computed(() => t.value.projects);
@@ -598,7 +605,7 @@ onUnmounted(() => {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 30%, rgba(192, 132, 252, 0.12) 50%, transparent 70%);
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--accent) 14%, transparent) 50%, transparent 70%);
   transform: translateX(-100%);
   animation: sweep 2.6s ease-in-out infinite;
 }
@@ -628,14 +635,14 @@ onUnmounted(() => {
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.85);
   background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(192, 132, 252, 0.35);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .pulse-dot {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 9999px;
-  background: #c084fc;
+  background: var(--accent);
   animation: pulse 1.6s ease-out infinite;
 }
 
@@ -647,11 +654,11 @@ onUnmounted(() => {
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(192, 132, 252, 0.7);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent);
   }
 
   100% {
-    box-shadow: 0 0 0 10px rgba(192, 132, 252, 0);
+    box-shadow: 0 0 0 10px transparent;
   }
 }
 
